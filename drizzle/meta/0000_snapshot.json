@@ -1,0 +1,350 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "d414f6b1-9e5b-497b-9e3b-ce5b1bd6c9f0",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "banknote_image": {
+      "name": "banknote_image",
+      "columns": {
+        "banknote_id": {
+          "name": "banknote_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "side": {
+          "name": "side",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mime_type": {
+          "name": "mime_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "image": {
+          "name": "image",
+          "type": "blob",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "thumbnail": {
+          "name": "thumbnail",
+          "type": "blob",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "banknote_image_banknote_id_banknote_id_fk": {
+          "name": "banknote_image_banknote_id_banknote_id_fk",
+          "tableFrom": "banknote_image",
+          "tableTo": "banknote",
+          "columnsFrom": [
+            "banknote_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "banknote_image_banknote_id_side_pk": {
+          "columns": [
+            "banknote_id",
+            "side"
+          ],
+          "name": "banknote_image_banknote_id_side_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "banknote_image_side_valid": {
+          "name": "banknote_image_side_valid",
+          "value": "\"banknote_image\".\"side\" IN ('front', 'back')"
+        }
+      }
+    },
+    "banknote": {
+      "name": "banknote",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "country_id": {
+          "name": "country_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "currency_id": {
+          "name": "currency_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "face_value": {
+          "name": "face_value",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "issue_year": {
+          "name": "issue_year",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "front_description": {
+          "name": "front_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "back_description": {
+          "name": "back_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "watermark_description": {
+          "name": "watermark_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "width_mm": {
+          "name": "width_mm",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "length_mm": {
+          "name": "length_mm",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "condition": {
+          "name": "condition",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      },
+      "indexes": {
+        "banknote_country_idx": {
+          "name": "banknote_country_idx",
+          "columns": [
+            "country_id"
+          ],
+          "isUnique": false
+        },
+        "banknote_currency_idx": {
+          "name": "banknote_currency_idx",
+          "columns": [
+            "currency_id"
+          ],
+          "isUnique": false
+        },
+        "banknote_year_idx": {
+          "name": "banknote_year_idx",
+          "columns": [
+            "issue_year"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "banknote_country_id_country_id_fk": {
+          "name": "banknote_country_id_country_id_fk",
+          "tableFrom": "banknote",
+          "tableTo": "country",
+          "columnsFrom": [
+            "country_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "banknote_currency_id_currency_id_fk": {
+          "name": "banknote_currency_id_currency_id_fk",
+          "tableFrom": "banknote",
+          "tableTo": "currency",
+          "columnsFrom": [
+            "currency_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "banknote_face_value_positive": {
+          "name": "banknote_face_value_positive",
+          "value": "\"banknote\".\"face_value\" > 0"
+        },
+        "banknote_condition_valid": {
+          "name": "banknote_condition_valid",
+          "value": "\"banknote\".\"condition\" IS NULL OR \"banknote\".\"condition\" IN ('UNC', 'AU', 'XF', 'VF', 'F', 'VG', 'G', 'P')"
+        }
+      }
+    },
+    "country": {
+      "name": "country",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "iso_code": {
+          "name": "iso_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "country_iso_code_unique": {
+          "name": "country_iso_code_unique",
+          "columns": [
+            "iso_code"
+          ],
+          "isUnique": true
+        },
+        "country_name_unique": {
+          "name": "country_name_unique",
+          "columns": [
+            "name"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "currency": {
+      "name": "currency",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "iso_code": {
+          "name": "iso_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "currency_iso_code_unique": {
+          "name": "currency_iso_code_unique",
+          "columns": [
+            "iso_code"
+          ],
+          "isUnique": true
+        },
+        "currency_name_unique": {
+          "name": "currency_name_unique",
+          "columns": [
+            "name"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}
