@@ -1,6 +1,8 @@
-import { Typography } from '@mui/material'
+import ReferenceTable from '../features/reference/ReferenceTable'
+import { CURRENCY_CONFIG } from '../features/reference/referenceEntities'
+import { useCurrencies } from '../features/reference/useReferenceData'
 
-/** Placeholder page, implemented by agent B. */
 export default function CurrenciesPage() {
-  return <Typography variant="h5">Monnaies</Typography>
+  const data = useCurrencies()
+  return <ReferenceTable config={CURRENCY_CONFIG} data={data} />
 }

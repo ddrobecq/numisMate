@@ -1,6 +1,8 @@
-import { Typography } from '@mui/material'
+import ReferenceTable from '../features/reference/ReferenceTable'
+import { COUNTRY_CONFIG } from '../features/reference/referenceEntities'
+import { useCountries } from '../features/reference/useReferenceData'
 
-/** Placeholder page, implemented by agent B. */
 export default function CountriesPage() {
-  return <Typography variant="h5">Pays</Typography>
+  const data = useCountries()
+  return <ReferenceTable config={COUNTRY_CONFIG} data={data} />
 }
