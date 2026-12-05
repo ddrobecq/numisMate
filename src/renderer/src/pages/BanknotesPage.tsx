@@ -12,6 +12,9 @@ import { EMPTY_FILTERS, isFilterEmpty, toBanknoteFilter, type FilterState } from
 import { useBanknotes } from '../features/banknotes/useBanknotes'
 import { useDebouncedValue } from '../features/banknotes/useDebouncedValue'
 import { loadViewMode, saveViewMode, type ViewMode } from '../features/banknotes/viewMode'
+import PrintLabelsDialog from '../features/banknotes/print/PrintLabelsDialog'
+import SelectionBar from '../features/banknotes/SelectionBar'
+import { toggleAll, toggleSelection, withoutId } from '../features/banknotes/selection'
 
 export const SEARCH_DEBOUNCE_MS = 300
 
@@ -36,6 +39,17 @@ export default function BanknotesPage() {
   const [detailId, setDetailId] = useState<number | null>(null)
   const [detailVersion, setDetailVersion] = useState(0)
   const [formTarget, setFormTarget] = useState<FormTarget | null>(null)
+  // Kept across filter changes so a selection can be built from several searches.
+  const [selected, setSelected] = useState<ReadonlySet<number>>(() => new Set())
+  const [printIds, setPrintIds] = useState<number[] | null>(null)
+
+  const visibleIds = items.map((item) => item.id)
+  const toggle = (id: number) => setSelected((s) => toggleSelection(s, id))
+  const openPrint = () => {
+    // Visible banknotes first, in list order, then those selected from other searches.
+    const visible = items.filter((item) => selected.has(item.id)).map((item) => item.id)
+    setPrintIds([...visible, ...[...selected].filter((id) => !visible.includes(id))])
+  }
 
   const openForm = (banknote: Banknote | null) => setFormTarget((t) => ({ banknote, formKey: (t?.formKey ?? 0) + 1 }))
 
@@ -74,6 +88,8 @@ export default function BanknotesPage() {
         resultCount={firstLoad || error ? null : items.length}
       />
 
+      <SelectionBar count={selected.size} onPrint={openPrint} onClear={() => setSelected(new Set())} />
+
       <Box sx={{ height: 4, mb: 1 }}>{loading && <LinearProgress aria-label="Chargement des billets" />}</Box>
 
       {referenceError && (
@@ -109,9 +125,15 @@ export default function BanknotesPage() {
           )}
         </Box>
       ) : viewMode === 'list' ? (
-        <BanknoteTable items={items} onOpen={setDetailId} />
+        <BanknoteTable
+          items={items}
+          onOpen={setDetailId}
+          selected={selected}
+          onToggle={toggle}
+          onToggleAll={() => setSelected((s) => toggleAll(s, visibleIds))}
+        />
       ) : (
-        <BanknoteGallery items={items} onOpen={setDetailId} />
+        <BanknoteGallery items={items} onOpen={setDetailId} selected={selected} onToggle={toggle} />
       )}
 
       <BanknoteDetailDialog
@@ -126,9 +148,18 @@ export default function BanknotesPage() {
           openForm(banknote)
         }}
         onDeleted={() => {
+          if (detailId !== null) setSelected((s) => withoutId(s, detailId))
           setDetailId(null)
           reload()
         }}
+      />
+
+      <PrintLabelsDialog
+        ids={printIds}
+        countries={countries.items}
+        currencies={currencies.items}
+        summaries={items}
+        onClose={() => setPrintIds(null)}
       />
 
       {formTarget && (

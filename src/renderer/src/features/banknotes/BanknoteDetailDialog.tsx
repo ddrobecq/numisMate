@@ -138,7 +138,7 @@ function DetailContent({
               <Field label="Valeur faciale">{faceValue}</Field>
               <Field label="Année d’émission">{banknote.issueYear}</Field>
               <Field label="État">{formatCondition(banknote.condition)}</Field>
-              <Field label="Dimensions">{formatDimensions(banknote.widthMm, banknote.lengthMm)}</Field>
+              <Field label="Dimensions">{formatDimensions(banknote.lengthMm, banknote.widthMm)}</Field>
               <Field label="Description du recto">{banknote.frontDescription}</Field>
               <Field label="Description du verso">{banknote.backDescription}</Field>
               <Field label="Filigrane">{banknote.watermarkDescription}</Field>

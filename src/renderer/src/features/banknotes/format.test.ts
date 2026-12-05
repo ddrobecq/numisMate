@@ -19,7 +19,7 @@ describe('formatFaceValue', () => {
 })
 
 describe('formatDimensions', () => {
-  it('formats width × length', () => {
+  it('formats length × width', () => {
     expect(formatDimensions(155, 77.5)).toBe('155 × 77,5 mm')
   })
   it('marks a missing side and returns null when both are missing', () => {
