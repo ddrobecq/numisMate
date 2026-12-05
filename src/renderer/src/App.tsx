@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { AppBar, Box, Tab, Tabs, Toolbar, Typography } from '@mui/material'
+import { AppBar, Box, Container, Tab, Tabs, Toolbar, Typography } from '@mui/material'
+import LocalAtmIcon from '@mui/icons-material/LocalAtm'
 import BanknotesPage from './pages/BanknotesPage'
 import CountriesPage from './pages/CountriesPage'
 import CurrenciesPage from './pages/CurrenciesPage'
 
-/** Top-level navigation. Owned by agent B (layout); pages are filled by agents B and C. */
+/** Top-level navigation by tabs (no router). Pages are filled by agents B and C. */
 const PAGES = [
   { key: 'banknotes', label: 'Billets', Component: BanknotesPage },
   { key: 'countries', label: 'Pays', Component: CountriesPage },
@@ -19,20 +20,41 @@ export default function App() {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
-      <AppBar position="static">
-        <Toolbar>
-          <Typography variant="h6" sx={{ mr: 4 }}>
-            numisMate
-          </Typography>
-          <Tabs value={page} onChange={(_e, value: PageKey) => setPage(value)} textColor="inherit" indicatorColor="secondary">
+      <AppBar position="static" elevation={0}>
+        <Toolbar sx={{ gap: 4 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <LocalAtmIcon sx={{ color: 'secondary.light' }} />
+            <Typography variant="h6" component="div" sx={{ fontWeight: 600, letterSpacing: 0.3 }}>
+              numisMate
+            </Typography>
+          </Box>
+          <Tabs
+            value={page}
+            onChange={(_e, value: PageKey) => setPage(value)}
+            textColor="inherit"
+            aria-label="Navigation principale"
+            sx={{
+              alignSelf: 'stretch',
+              '& .MuiTabs-flexContainer': { height: '100%' },
+              '& .MuiTabs-indicator': { backgroundColor: 'secondary.light', height: 3 }
+            }}
+          >
             {PAGES.map((p) => (
-              <Tab key={p.key} value={p.key} label={p.label} />
+              <Tab key={p.key} value={p.key} label={p.label} id={`tab-${p.key}`} aria-controls="main-content" />
             ))}
           </Tabs>
         </Toolbar>
       </AppBar>
-      <Box component="main" sx={{ flex: 1, overflow: 'auto', p: 3 }}>
-        <current.Component />
+      <Box
+        component="main"
+        id="main-content"
+        role="tabpanel"
+        aria-labelledby={`tab-${current.key}`}
+        sx={{ flex: 1, overflow: 'auto', bgcolor: 'background.default' }}
+      >
+        <Container maxWidth="lg" sx={{ py: 3 }}>
+          <current.Component />
+        </Container>
       </Box>
     </Box>
   )
