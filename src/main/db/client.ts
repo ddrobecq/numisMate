@@ -3,6 +3,7 @@ import { drizzle, type BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator'
 import * as schema from './schema'
 import { seedReferenceData } from './seed'
+import { foldForSearch, SEARCH_FOLD_FUNCTION } from '../services/text'
 
 export type AppDatabase = BetterSQLite3Database<typeof schema>
 
@@ -24,6 +25,9 @@ export function openDatabase({ filename, migrationsFolder, seed = true }: OpenDa
   try {
     sqlite.pragma('journal_mode = WAL')
     sqlite.pragma('foreign_keys = ON')
+    sqlite.function(SEARCH_FOLD_FUNCTION, { deterministic: true }, (value: unknown) =>
+      typeof value === 'string' ? foldForSearch(value) : value
+    )
     const db = drizzle(sqlite, { schema })
     migrate(db, { migrationsFolder })
     if (seed) seedReferenceData(db)

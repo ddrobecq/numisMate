@@ -15,6 +15,16 @@ export function trimToNull(value: string | null | undefined): string | null {
   return trimmed === '' ? null : trimmed
 }
 
+/**
+ * Folds text for searching: lowercase, accents removed ("État" -> "etat").
+ * Registered in SQLite as SEARCH_FOLD_FUNCTION because LIKE only folds ASCII case.
+ */
+export function foldForSearch(value: string): string {
+  return value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('fr')
+}
+
+export const SEARCH_FOLD_FUNCTION = 'numis_fold'
+
 /** Escapes LIKE wildcards (use with `ESCAPE '\'`). */
 export function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, (char) => `\\${char}`)

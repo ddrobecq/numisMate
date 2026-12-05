@@ -104,7 +104,8 @@ export default function ReferenceTable({ config, data }: ReferenceTableProps) {
 
   const confirmDelete = async () => {
     const item = deletion.item
-    if (!item) return
+    // Ignore a second click while the dialog fades out: the row is already being deleted.
+    if (!item || !deletion.open) return
     setDeletion({ open: false, item })
     try {
       await config.api().delete(item.id)
@@ -230,7 +231,7 @@ export default function ReferenceTable({ config, data }: ReferenceTableProps) {
                   </TableCell>
                 </TableRow>
               ))}
-              {!loading && pageRows.length === 0 && (
+              {!loading && !error && pageRows.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={3} align="center" sx={{ py: 4, color: 'text.secondary' }}>
                     {query.trim() ? `${config.emptyLabel} ne correspond à « ${query.trim()} ».` : `${config.emptyLabel}.`}

@@ -8,6 +8,13 @@ describe('parseDecimal', () => {
     expect(parseDecimal(' 10 000 ')).toBe(10000)
     expect(parseDecimal('1\u202f234,75')).toBe(1234.75)
   })
+  it('reads a dot followed by three-digit groups as a thousands separator', () => {
+    expect(parseDecimal('1.000')).toBe(1000)
+    expect(parseDecimal('10.000.000')).toBe(10000000)
+    expect(parseDecimal('1.5')).toBe(1.5)
+    expect(parseDecimal('1.25')).toBe(1.25)
+    expect(parseDecimal('1,000')).toBe(1)
+  })
   it('returns null when empty and NaN when invalid', () => {
     expect(parseDecimal('')).toBeNull()
     expect(parseDecimal('   ')).toBeNull()
