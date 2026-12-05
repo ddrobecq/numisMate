@@ -1,0 +1,55 @@
+import { Box, Card, CardActionArea, CardContent, Typography } from '@mui/material'
+import { banknoteImageUrl, type BanknoteSummary } from '@shared/api'
+import BanknoteImage from './BanknoteImage'
+import { formatSummaryFaceValue } from './format'
+
+export interface BanknoteGalleryProps {
+  items: BanknoteSummary[]
+  onOpen: (id: number) => void
+}
+
+export default function BanknoteGallery({ items, onOpen }: BanknoteGalleryProps) {
+  return (
+    <Box
+      component="ul"
+      aria-label="Galerie des billets"
+      sx={{
+        listStyle: 'none',
+        m: 0,
+        p: 0,
+        display: 'grid',
+        gap: 2,
+        gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))'
+      }}
+    >
+      {items.map((item) => {
+        const faceValue = formatSummaryFaceValue(item)
+        return (
+          <Box component="li" key={item.id}>
+            <Card variant="outlined" sx={{ height: '100%' }}>
+              <CardActionArea onClick={() => onOpen(item.id)} sx={{ height: '100%' }}>
+                <BanknoteImage
+                  src={item.hasFrontImage ? banknoteImageUrl(item.id, 'front', 'thumb', item.updatedAt) : null}
+                  alt={`Recto ${item.countryName} ${faceValue}`}
+                  placeholderLabel="Pas de photo"
+                  sx={{ width: '100%', aspectRatio: '2 / 1', bgcolor: 'grey.100' }}
+                />
+                <CardContent sx={{ py: 1.5 }}>
+                  <Typography variant="subtitle2" noWrap>
+                    {item.countryName}
+                  </Typography>
+                  <Typography variant="body2" noWrap title={faceValue}>
+                    {faceValue}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {item.issueYear ?? 'Année inconnue'}
+                  </Typography>
+                </CardContent>
+              </CardActionArea>
+            </Card>
+          </Box>
+        )
+      })}
+    </Box>
+  )
+}
