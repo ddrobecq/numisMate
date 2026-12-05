@@ -97,6 +97,10 @@ Avant de considérer une tâche terminée : `npm run typecheck && npm run lint &
   en simulant `window.api` avec `vi.fn()`. Exemple : `components/ConfirmDialog.test.tsx`.
 - Pas de `console.log` (lint en erreur) ; `console.warn` / `console.error` autorisés.
 - Aucune nouvelle dépendance npm sans accord explicite de l'utilisateur.
+- `npm audit` signale des vulnérabilités uniquement dans l'outillage de dev (electron-builder :
+  `tar`, `minimatch`, `glob` ; drizzle-kit : vieux `esbuild`) ; `npm audit --omit=dev` doit rester à 0.
+  Ne jamais lancer `npm audit fix --force` (il rétrograde electron-builder et drizzle-kit).
+  Revérifier à chaque mise à jour de ces deux outils.
 
 ## Travail multi-agents (Claude Squad)
 
