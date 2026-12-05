@@ -14,7 +14,7 @@ import {
 import Close from '@mui/icons-material/Close'
 import DeleteOutline from '@mui/icons-material/DeleteOutlined'
 import Edit from '@mui/icons-material/Edit'
-import { banknoteImageUrl, parseApiError, type Banknote, type BanknoteSide, type Country, type Currency } from '@shared/api'
+import { banknoteImageUrl, parseApiError, type Banknote, type BanknoteSide, type BanknoteSummary, type Country, type Currency } from '@shared/api'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import { useNotify } from '../../components/notification-context'
 import BanknoteImage from './BanknoteImage'
@@ -28,6 +28,8 @@ export interface BanknoteDetailDialogProps {
   version: number
   countries: Country[]
   currencies: Currency[]
+  /** Row of the list, used for names while reference lists are still loading. */
+  summary?: BanknoteSummary
   onClose: () => void
   onEdit: (banknote: Banknote) => void
   onDeleted: () => void
@@ -48,6 +50,7 @@ function DetailContent({
   version,
   countries,
   currencies,
+  summary,
   onClose,
   onEdit,
   onDeleted
@@ -59,10 +62,12 @@ function DetailContent({
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
 
-  const country = countries.find((c) => c.id === banknote?.countryId)
+  const countryName = countries.find((c) => c.id === banknote?.countryId)?.name ?? summary?.countryName
   const currency = currencies.find((c) => c.id === banknote?.currencyId)
-  const faceValue = banknote ? formatFaceValue(banknote.faceValue, currency?.name ?? '', currency?.isoCode ?? null).trim() : ''
-  const title = banknote ? `${country?.name ?? 'Pays inconnu'} — ${faceValue}${banknote.issueYear ? ` (${banknote.issueYear})` : ''}` : 'Billet'
+  const currencyName = currency?.name ?? summary?.currencyName ?? ''
+  const currencyIsoCode = currency ? currency.isoCode : (summary?.currencyIsoCode ?? null)
+  const faceValue = banknote ? formatFaceValue(banknote.faceValue, currencyName, currencyIsoCode).trim() : ''
+  const title = banknote ? `${countryName ?? 'Pays inconnu'} — ${faceValue}${banknote.issueYear ? ` (${banknote.issueYear})` : ''}` : 'Billet'
 
   const imageSrc = (side: BanknoteSide) => {
     if (!banknote) return null
@@ -129,7 +134,7 @@ function DetailContent({
               component="dl"
               sx={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 3, rowGap: 1, m: 0 }}
             >
-              <Field label="Pays">{country?.name}</Field>
+              <Field label="Pays">{countryName}</Field>
               <Field label="Valeur faciale">{faceValue}</Field>
               <Field label="Année d’émission">{banknote.issueYear}</Field>
               <Field label="État">{formatCondition(banknote.condition)}</Field>
@@ -168,13 +173,14 @@ function DetailContent({
 
       <Dialog open={zoomed !== null} onClose={() => setZoomed(null)} maxWidth={false}>
         {zoomed && (
-          <Box
-            component="img"
-            src={imageSrc(zoomed) ?? undefined}
-            alt={`${SIDE_LABELS[zoomed]} du billet, agrandi`}
-            onClick={() => setZoomed(null)}
-            sx={{ display: 'block', maxWidth: '95vw', maxHeight: '90vh', objectFit: 'contain', cursor: 'zoom-out' }}
-          />
+          <Box onClick={() => setZoomed(null)} sx={{ cursor: 'zoom-out' }}>
+            <BanknoteImage
+              src={imageSrc(zoomed)}
+              alt={`${SIDE_LABELS[zoomed]} du billet, agrandi`}
+              placeholderLabel="Image indisponible"
+              sx={{ maxWidth: '95vw', maxHeight: '90vh', minWidth: 320, minHeight: 200 }}
+            />
+          </Box>
         )}
       </Dialog>
     </>

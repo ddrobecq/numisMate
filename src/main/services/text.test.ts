@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { escapeLike, frenchCollator, sameName, trimToNull } from './text'
+import { escapeLike, foldForSearch, frenchCollator, sameName, trimToNull } from './text'
 
 describe('text helpers', () => {
   it('trimToNull trims and turns empty values into null', () => {
@@ -28,5 +28,11 @@ describe('text helpers', () => {
       'États-Unis',
       'Zambie'
     ])
+  })
+})
+
+describe('foldForSearch', () => {
+  it('removes accents and lowercases', () => {
+    expect(foldForSearch('État ÉGLISE Bavière')).toBe('etat eglise baviere')
   })
 })

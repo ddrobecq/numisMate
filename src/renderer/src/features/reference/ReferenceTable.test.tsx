@@ -139,7 +139,7 @@ describe('ReferenceTable', () => {
     renderPage(CurrenciesPage)
 
     expect(await screen.findByText(/Canal currencies:list non implémenté/)).toBeDefined()
-    expect(screen.getByText('Aucune monnaie.')).toBeDefined()
+    expect(screen.queryByText('Aucune monnaie.')).toBeNull()
 
     api.currencies.list.mockResolvedValue([{ id: 1, name: 'Euro', isoCode: 'EUR' }])
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }))

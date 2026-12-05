@@ -29,6 +29,8 @@ export default function BanknotesPage() {
   // Clearing the search applies immediately; typing is debounced.
   const searchText = filters.text.trim() === '' ? '' : debouncedText
   const apiFilter = useMemo(() => toBanknoteFilter({ ...filters, text: searchText }), [filters, searchText])
+  // Based on the filters actually sent, so the empty message does not change while typing is debounced.
+  const noFilterApplied = isFilterEmpty({ ...filters, text: searchText })
   const { items, loading, error, reload } = useBanknotes(apiFilter)
 
   const [detailId, setDetailId] = useState<number | null>(null)
@@ -94,9 +96,9 @@ export default function BanknotesPage() {
       ) : !firstLoad && items.length === 0 ? (
         <Box sx={{ textAlign: 'center', py: 8, color: 'text.secondary' }}>
           <Typography>
-            {isFilterEmpty(filters) ? 'Aucun billet dans la collection pour le moment.' : 'Aucun billet ne correspond aux filtres.'}
+            {noFilterApplied ? 'Aucun billet dans la collection pour le moment.' : 'Aucun billet ne correspond aux filtres.'}
           </Typography>
-          {isFilterEmpty(filters) ? (
+          {noFilterApplied ? (
             <Button sx={{ mt: 2 }} variant="outlined" onClick={() => openForm(null)}>
               Ajouter un premier billet
             </Button>
@@ -117,6 +119,7 @@ export default function BanknotesPage() {
         version={detailVersion}
         countries={countries.items}
         currencies={currencies.items}
+        summary={items.find((item) => item.id === detailId)}
         onClose={() => setDetailId(null)}
         onEdit={(banknote) => {
           setDetailId(null)

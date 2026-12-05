@@ -14,9 +14,6 @@ export const theme = createTheme(
       button: { textTransform: 'none', fontWeight: 600 }
     },
     components: {
-      MuiTab: {
-        styleOverrides: { root: { fontSize: '0.95rem', minHeight: 64 } }
-      },
       MuiTableCell: {
         styleOverrides: {
           head: ({ theme }) => ({

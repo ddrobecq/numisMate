@@ -290,7 +290,14 @@ describe('banknotes service: list', () => {
     expect(service.list({ text: 'portrait' }).map((b) => b.id)).toEqual([n.fr10a])
     expect(service.list({ text: 'washington' }).map((b) => b.id)).toEqual([n.usa1])
     expect(service.list({ text: 'Exupéry' }).map((b) => b.id)).toEqual([n.frFranc])
+    expect(service.list({ text: 'EXUPERY' }).map((b) => b.id)).toEqual([n.frFranc])
     expect(service.list({ text: '   ' })).toHaveLength(7)
+  })
+
+  it('ignores case and accents on non-ASCII letters', () => {
+    const etat = service.create(input({ faceValue: 20, frontDescription: 'État de Bavière' })).id
+    expect(service.list({ text: 'état' }).map((b) => b.id)).toEqual([etat])
+    expect(service.list({ text: 'ETAT DE BAVIERE' }).map((b) => b.id)).toEqual([etat])
   })
 
   it('escapes LIKE wildcards in the text search', () => {

@@ -40,7 +40,14 @@ export default function App() {
             }}
           >
             {PAGES.map((p) => (
-              <Tab key={p.key} value={p.key} label={p.label} id={`tab-${p.key}`} aria-controls="main-content" />
+              <Tab
+                key={p.key}
+                value={p.key}
+                label={p.label}
+                id={`tab-${p.key}`}
+                aria-controls="main-content"
+                sx={{ fontSize: '0.95rem', minHeight: 64 }}
+              />
             ))}
           </Tabs>
         </Toolbar>

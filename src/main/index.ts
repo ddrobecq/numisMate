@@ -40,6 +40,13 @@ function createWindow(): void {
   })
 
   const devServerUrl = process.env['ELECTRON_RENDERER_URL']
+
+  // The app is a single page: block any navigation (e.g. a file dropped outside a drop zone
+  // would otherwise replace the UI with the file). Dev server reloads stay allowed.
+  window.webContents.on('will-navigate', (event, url) => {
+    if (!devServerUrl || new URL(url).origin !== new URL(devServerUrl).origin) event.preventDefault()
+  })
+
   const load = devServerUrl
     ? window.loadURL(devServerUrl)
     : window.loadFile(join(__dirname, '../renderer/index.html'))

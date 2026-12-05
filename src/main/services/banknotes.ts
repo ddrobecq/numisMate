@@ -12,7 +12,7 @@ import type { AppDatabase } from '../db/client'
 import { banknoteImages, banknotes, countries, currencies } from '../db/schema'
 import { ApiError } from '../errors'
 import type { ImageProcessor, ProcessedImage } from '../images/process'
-import { escapeLike, frenchCollator, trimToNull } from './text'
+import { escapeLike, foldForSearch, frenchCollator, SEARCH_FOLD_FUNCTION, trimToNull } from './text'
 
 export const MIN_ISSUE_YEAR = 1600
 export const MAX_DIMENSION_MM = 500
@@ -183,10 +183,12 @@ export function createBanknotesService({
       if (filter.condition !== undefined) conditions.push(eq(banknotes.condition, filter.condition))
       const text = filter.text?.trim()
       if (text) {
-        const pattern = `%${escapeLike(text)}%`
+        const pattern = `%${escapeLike(foldForSearch(text))}%`
         const columns = [banknotes.frontDescription, banknotes.backDescription, banknotes.watermarkDescription, banknotes.notes]
-        // SQLite LIKE is case-insensitive (ASCII letters); Drizzle's like() has no ESCAPE clause.
-        const matches = or(...columns.map((column) => sql`${column} like ${pattern} escape '\\'`))
+        // Raw SQL: case/accent folding goes through a function registered in openDatabase
+        // (SQLite LIKE only folds ASCII), and Drizzle's like() has no ESCAPE clause.
+        const fold = sql.raw(SEARCH_FOLD_FUNCTION)
+        const matches = or(...columns.map((column) => sql`${fold}(${column}) like ${pattern} escape '\\'`))
         if (matches) conditions.push(matches)
       }
 
