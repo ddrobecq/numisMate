@@ -18,6 +18,8 @@ Mono-utilisateur, hors ligne, gratuite.
 `better-sqlite3` 13 embarque des binaires N-API précompilés (Linux, Windows, macOS) qui
 fonctionnent à la fois sous Node (tests) et sous Electron : **aucune recompilation native**
 (`npmRebuild: false`). Ne pas ajouter `electron-rebuild` ni de `postinstall`.
+npm 11 ignorant `"gypfile": false`, `.npmrc` désactive les scripts d'installation
+(`ignore-scripts=true`) : après `npm ci`, lancer `npm run setup` pour télécharger Electron.
 
 ## Architecture
 
@@ -57,6 +59,7 @@ Règles :
 ## Commandes
 
 ```bash
+npm ci && npm run setup  # installation (scripts npm désactivés par .npmrc, setup télécharge Electron)
 npm run dev          # lance l'appli (Electron) avec rechargement à chaud
 npm run typecheck    # tsc sur les projets node et web
 npm run lint
