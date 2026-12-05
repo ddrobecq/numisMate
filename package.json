@@ -11,7 +11,7 @@
   },
   "scripts": {
     "setup": "node node_modules/electron/install.js",
-    "dev": "electron-vite dev",
+    "dev": "npm run setup && electron-vite dev",
     "build": "npm run typecheck && electron-vite build",
     "preview": "electron-vite preview",
     "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
@@ -19,7 +19,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
-    "dist:win": "npm run build && electron-builder --win"
+    "dist:win": "npm run setup && npm run build && electron-builder --win"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

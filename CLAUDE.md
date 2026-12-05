@@ -19,7 +19,8 @@ Mono-utilisateur, hors ligne, gratuite.
 fonctionnent à la fois sous Node (tests) et sous Electron : **aucune recompilation native**
 (`npmRebuild: false`). Ne pas ajouter `electron-rebuild` ni de `postinstall`.
 npm 11 ignorant `"gypfile": false`, `.npmrc` désactive les scripts d'installation
-(`ignore-scripts=true`) : après `npm ci`, lancer `npm run setup` pour télécharger Electron.
+(`ignore-scripts=true`) : `npm run setup` télécharge Electron ; `dev` et `dist:win` le lancent
+automatiquement (sans effet si Electron est déjà présent).
 
 ## Architecture
 
@@ -59,7 +60,7 @@ Règles :
 ## Commandes
 
 ```bash
-npm ci && npm run setup  # installation (scripts npm désactivés par .npmrc, setup télécharge Electron)
+npm ci               # installation (scripts npm désactivés par .npmrc)
 npm run dev          # lance l'appli (Electron) avec rechargement à chaud
 npm run typecheck    # tsc sur les projets node et web
 npm run lint
