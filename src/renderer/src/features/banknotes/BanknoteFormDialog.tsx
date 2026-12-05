@@ -144,8 +144,8 @@ export default function BanknoteFormDialog({
             />
             {numberField('faceValue', 'Valeur faciale', true)}
             {numberField('issueYear', 'Année d’émission')}
-            {numberField('widthMm', 'Largeur (mm)')}
             {numberField('lengthMm', 'Longueur (mm)')}
+            {numberField('widthMm', 'Largeur (mm)')}
             <ConditionSelect
               label="État"
               value={form.condition}

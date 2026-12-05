@@ -18,11 +18,11 @@ export function formatSummaryFaceValue(summary: Pick<BanknoteSummary, 'faceValue
   return formatFaceValue(summary.faceValue, summary.currencyName, summary.currencyIsoCode)
 }
 
-/** "155 × 77 mm", "155 × ? mm", or null when both are unknown. */
-export function formatDimensions(widthMm: number | null, lengthMm: number | null): string | null {
-  if (widthMm === null && lengthMm === null) return null
+/** Length × width, as on catalogue labels: "155 × 77 mm", "155 × ? mm", or null when both are unknown. */
+export function formatDimensions(lengthMm: number | null, widthMm: number | null): string | null {
+  if (lengthMm === null && widthMm === null) return null
   const part = (v: number | null) => (v === null ? '?' : formatNumber(v))
-  return `${part(widthMm)} × ${part(lengthMm)} mm`
+  return `${part(lengthMm)} × ${part(widthMm)} mm`
 }
 
 export function formatCondition(condition: Condition | null): string {
