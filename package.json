@@ -1,6 +1,6 @@
 {
   "name": "numismate",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Gestion d'une collection de billets de banque étrangers",
   "private": true,
   "main": "./out/main/index.js",
